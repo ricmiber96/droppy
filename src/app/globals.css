@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 🎨 Definición de tokens de diseño */
+@theme {
+  /* Colores */
+  --color-primary: #e43030;
+  --color-primary-orange: #d48d3b;
+  --color-primary-green: #3e9242;
+  --color-secondary: #282828;
+
+  --color-gray-200: #eaecf0;
+  --color-gray-300: #d0d5dd;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-900: #101828;
+
+  --color-white-100: #f4f4f4;
+  --color-white-200: #edf0f8;
+  --color-black-100: #3d4258;
+  --color-neutral-black: #23263b;
+
+  /* Tipografías */
+  --font-inter: "Inter", sans-serif;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+
+  /* Extras */
+  --max-w-10xl: 1440px;
+  --radius-10: 10px;
+  --shadow-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* 🌑 Modo oscuro / claro */
+:root {
+  --background: #ffffff;
+  /* --foreground: #171717; */
+}
+
+* {
+  /* margin: 0;
+  padding: 0; */
+  /* box-sizing: border-box;
+  scroll-behavior: smooth; */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* --background: #0a0a0a; */
+    /* --foreground: #ededed; */
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 🎯 Estilos base */
+@layer base {
+  body {
+    @apply font-inter;
+    background: var(--background);
+    /* color: var(--foreground); */
+  }
 }
